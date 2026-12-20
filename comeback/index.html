@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comeback — free weekly habit tracker printable</title>
+<meta name="description" content="Comeback is a habit tracker. This is the free one-page weekly workbook: seven days across, your habits down the side, printed and filled in by hand.">
+<meta name="theme-color" content="#0F0C09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F0C09'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23E7A63F'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%23F5EBDC'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0F0C09;
+    --ink-2:#171310;
+    --cream:#F5EBDC;
+    --cream-dim:#B3A48E;
+    --amber:#E7A63F;
+    --amber-deep:#7A5518;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:var(--ink)}
+  body{
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(20px,4.5vw,60px);
+    color:var(--cream);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(900px 520px at 80% -8%,rgba(231,166,63,.17),transparent 62%),
+      radial-gradient(700px 480px at 2% 108%,rgba(231,166,63,.08),transparent 60%),
+      var(--ink);
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      repeating-linear-gradient(to right,rgba(245,235,220,.045) 0 1px,transparent 1px 64px),
+      repeating-linear-gradient(to bottom,rgba(245,235,220,.045) 0 1px,transparent 1px 64px);
+    -webkit-mask-image:radial-gradient(120% 90% at 50% 40%,#000 25%,transparent 78%);
+    mask-image:radial-gradient(120% 90% at 50% 40%,#000 25%,transparent 78%);
+  }
+  .wrap{
+    position:relative;
+    width:min(1080px,100%);
+    display:grid;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    gap:clamp(28px,5vw,72px);
+    align-items:center;
+  }
+  .copy{min-width:0}
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 clamp(14px,2.2vw,22px);
+    font-family:var(--mono);
+    font-size:clamp(10px,1vw,11.5px);
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+  }
+  .eyebrow i{
+    width:7px;height:7px;background:var(--amber);display:block;flex:0 0 auto;
+  }
+  h1{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(58px,9.2vw,116px);
+    line-height:.88;
+    letter-spacing:-.035em;
+  }
+  h1 .tick{
+    display:inline-block;
+    width:.13em;height:.13em;
+    margin-left:.07em;
+    background:var(--amber);
+    vertical-align:baseline;
+    transform:translateY(-.03em);
+  }
+  .lede{
+    margin:clamp(16px,2.4vw,26px) 0 0;
+    font-size:clamp(18px,2.05vw,26px);
+    line-height:1.28;
+    letter-spacing:-.012em;
+    color:var(--cream);
+    max-width:24ch;
+  }
+  .lede b{font-weight:600}
+  .what{
+    margin:clamp(12px,1.8vw,18px) 0 0;
+    font-size:clamp(14px,1.35vw,16.5px);
+    line-height:1.62;
+    color:var(--cream-dim);
+    max-width:44ch;
+  }
+  .actions{margin-top:clamp(20px,3vw,34px)}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:clamp(14px,1.6vw,22px);
+    padding:clamp(14px,1.5vw,18px) clamp(18px,2vw,26px);
+    background:var(--amber);
+    color:#181208;
+    text-decoration:none;
+    border-radius:3px;
+    font-weight:650;
+    font-size:clamp(15px,1.35vw,17px);
+    letter-spacing:-.01em;
+    white-space:nowrap;
+    box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 18px 40px -18px rgba(231,166,63,.75);
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn .fmt{
+    font-family:var(--mono);
+    font-size:.72em;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    padding-left:clamp(12px,1.4vw,18px);
+    border-left:1px solid rgba(24,18,8,.28);
+    white-space:nowrap;
+  }
+  .btn .arrow{font-size:1.05em;line-height:1}
+  .btn:hover{background:#F0B151;transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 22px 44px -18px rgba(231,166,63,.85)}
+  .btn:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+  .fine{
+    margin:14px 0 0;
+    font-size:clamp(11.5px,1.05vw,13px);
+    line-height:1.5;
+    color:var(--cream-dim);
+    max-width:40ch;
+  }
+  .fine a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(245,235,220,.28)}
+  .fine a:hover{border-bottom-color:var(--amber)}
+
+  .sheetwrap{
+    justify-self:center;
+    width:100%;
+    max-width:min(360px,86vw);
+    perspective:1200px;
+  }
+  .sheet{
+    position:relative;
+    aspect-ratio:210/297;
+    width:100%;
+    background:#FBF6EC;
+    color:#1A150F;
+    border-radius:2px;
+    padding:7.5% 7% 6%;
+    transform:rotate(-2.2deg);
+    box-shadow:
+      0 2px 0 rgba(255,255,255,.5) inset,
+      0 40px 70px -30px rgba(0,0,0,.85),
+      0 0 0 1px rgba(0,0,0,.35);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .sheet::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%);
+    mix-blend-mode:soft-light;
+  }
+  .s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+  .s-mark{
+    font-family:var(--serif);
+    font-size:clamp(13px,1.5vw,17px);
+    letter-spacing:.22em;
+    font-weight:700;
+  }
+  .s-sub{
+    font-family:var(--mono);
+    font-size:clamp(5.4px,.62vw,7px);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#8A6222;
+    margin-top:4px;
+  }
+  .s-week{
+    font-family:var(--mono);
+    font-size:clamp(5.4px,.62vw,7px);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#6E6355;
+    text-align:right;
+    line-height:1.7;
+  }
+  .s-rule{height:2px;background:#C98A2E;margin:5% 0 4%}
+  .s-grid{
+    display:grid;
+    grid-template-columns:1.9fr repeat(7,1fr);
+    gap:0;
+    border-top:1px solid #D9CDB9;
+    border-left:1px solid #D9CDB9;
+    flex:1;
+  }
+  .s-grid div{
+    border-right:1px solid #D9CDB9;
+    border-bottom:1px solid #D9CDB9;
+    min-height:0;
+  }
+  .s-grid .hd{
+    font-family:var(--mono);
+    font-size:clamp(5px,.58vw,6.4px);
+    letter-spacing:.08em;
+    color:#7A6D5C;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:3px 0;
+    background:#F4ECDD;
+  }
+  .s-grid .hd.first{justify-content:flex-start;padding-left:5px}
+  .s-grid .rowlabel{
+    display:flex;
+    align-items:center;
+    padding:0 5px;
+    font-family:var(--mono);
+    font-size:clamp(5px,.58vw,6.6px);
+    letter-spacing:.06em;
+    color:#4A4034;
+    background:rgba(244,236,221,.45);
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .s-grid .cell{position:relative;background:rgba(255,255,255,.25)}
+  .s-grid .cell.on::after{
+    content:"";
+    position:absolute;
+    left:50%;top:50%;
+    width:34%;height:34%;
+    transform:translate(-50%,-50%) rotate(-4deg);
+    background:#C98A2E;
+    border-radius:1px;
+  }
+  .s-grid .cell.on2::after{
+    content:"";
+    position:absolute;
+    left:50%;top:50%;
+    width:30%;height:30%;
+    transform:translate(-50%,-50%);
+    border:1.4px solid #C98A2E;
+    border-radius:50%;
+  }
+  .s-foot{margin-top:5%;display:grid;gap:6px}
+  .s-line{height:1px;background:#E0D5C2}
+  .s-small{
+    font-family:var(--mono);
+    font-size:clamp(5px,.55vw,6px);
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#8B7E6B;
+    display:flex;
+    justify-content:space-between;
+  }
+  footer{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    padding:14px clamp(20px,4.5vw,60px);
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:rgba(179,164,142,.65);
+    pointer-events:none;
+  }
+  footer a{color:inherit;text-decoration:none;pointer-events:auto}
+  footer a:hover{color:var(--cream)}
+
+  @media (max-width:860px){
+    body{flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:clamp(22px,6vw,40px);padding-bottom:26px}
+    .wrap{flex:1 0 auto}
+    .wrap{grid-template-columns:1fr;gap:clamp(22px,5vw,34px);justify-items:start}
+    .sheetwrap{max-width:min(210px,52vw);justify-self:start;margin-left:2px}
+    .lede{max-width:26ch}
+    footer{position:static;padding:26px 0 0;width:100%;max-width:min(1080px,100%);margin-top:auto;font-size:8.5px;letter-spacing:.1em;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+  }
+  @media (max-width:560px){
+    .hide-sm{display:none}
+    .eyebrow{font-size:9.5px;letter-spacing:.13em;gap:8px}
+  }
+  @media (max-width:420px){
+    h1{font-size:clamp(52px,16vw,72px)}
+    .sheetwrap{max-width:min(200px,56vw)}
+    .what{max-width:36ch}
+    .btn{gap:14px;padding:15px 18px}
+    .btn .arrow{display:none}
+  }
+  @media (max-height:700px) and (min-width:861px){
+    .sheetwrap{max-width:min(300px,80vw)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn{transition:none}
+    .btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="copy">
+      <p class="eyebrow"><i></i>Free printable &middot; weekly habit tracker</p>
+      <h1>Comeback<span class="tick"></span></h1>
+      <p class="lede">The habit tracker for the week you start again.</p>
+      <p class="what">One page, one week. Seven days across, your habits down the side, a box to fill for every day you show up. Print it, pin it where you can see it, mark it with a pen.<span class="hide-sm"> No app, no login, nothing to keep up with but the page.</span></p>
+      <div class="actions">
+        <a class="btn" href="comeback-weekly-workbook.pdf" target="_blank" rel="noopener">
+          <span>Get the printable</span><span class="fmt">PDF &middot; A4</span><span class="arrow">&rarr;</span>
+        </a>
+        <p class="fine">Free, no signup. Opens in your browser and prints on one A4 sheet from any home printer.</p>
+      </div>
+    </section>
+
+    <aside class="sheetwrap" aria-hidden="true">
+      <div class="sheet">
+        <div class="s-head">
+          <div>
+            <div class="s-mark">COMEBACK</div>
+            <div class="s-sub">Weekly habit tracker</div>
+          </div>
+          <div class="s-week">Week of<br>____ / ____</div>
+        </div>
+        <div class="s-rule"></div>
+        <div class="s-grid">
+          <div class="hd first">Habit</div>
+          <div class="hd">M</div><div class="hd">T</div><div class="hd">W</div><div class="hd">T</div><div class="hd">F</div><div class="hd">S</div><div class="hd">S</div>
+          <div class="rowlabel">Read 10 pages</div>
+          <div class="cell on"></div><div class="cell on"></div><div class="cell"></div><div class="cell on"></div><div class="cell on"></div><div class="cell"></div><div class="cell on2"></div>
+          <div class="rowlabel">Train</div>
+          <div class="cell on"></div><div class="cell"></div><div class="cell on"></div><div class="cell on"></div><div class="cell"></div><div class="cell on2"></div><div class="cell"></div>
+          <div class="rowlabel">Deep work</div>
+          <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell"></div><div class="cell on"></div><div class="cell on"></div><div class="cell"></div>
+          <div class="rowlabel">No phone</div>
+          <div class="cell"></div><div class="cell on"></div><div class="cell"></div><div class="cell on"></div><div class="cell on"></div><div class="cell"></div><div class="cell on"></div>
+          <div class="rowlabel">Sleep by 11</div>
+          <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell"></div><div class="cell on2"></div><div class="cell on"></div>
+          <div class="rowlabel">Write</div>
+          <div class="cell"></div><div class="cell on"></div><div class="cell"></div><div class="cell on"></div><div class="cell on"></div><div class="cell"></div><div class="cell on"></div>
+          <div class="rowlabel">&nbsp;</div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="rowlabel">&nbsp;</div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        </div>
+        <div class="s-foot">
+          <div class="s-line"></div>
+          <div class="s-small"><span>This week, one habit that matters</span><span>Notes</span></div>
+          <div class="s-line"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <span>Comeback &middot; habit tracker</span>
+    <a href="https://deepak-ai369.github.io/">deepak-ai369.github.io</a>
+  </footer>
+</body>
+</html>
